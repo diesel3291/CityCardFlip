@@ -1,0 +1,282 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.main-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+/* Cards Grid Layout */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 180px; /* Increased to accommodate staggering */
+    align-items: start;
+}
+
+/* Vertical staggering for desktop */
+.flip-card:nth-child(1) {
+    margin-top: 0;
+}
+
+.flip-card:nth-child(2) {
+    margin-top: 30px;
+}
+
+.flip-card:nth-child(3) {
+    margin-top: 60px;
+}
+
+.flip-card:nth-child(4) {
+    margin-top: 90px;
+}
+
+/* Flip Card Styles */
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 400px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.flip-card-front {
+    background-color: #fff;
+}
+
+.flip-card-back {
+    background-color: #fff;
+    transform: rotateY(180deg);
+}
+
+/* Card Images */
+.card-image {
+    width: 100%;
+    height: 60%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f8f8f8;
+}
+
+/* Front card images - Vision Challenges */
+.card-1-front {
+    background-image: url('images/cards/low-light-before.png');
+}
+
+.card-2-front {
+    background-image: url('images/cards/reflections-before.png');
+}
+
+.card-3-front {
+    background-image: url('images/cards/blue-violet-before.png');
+}
+
+.card-4-front {
+    background-image: url('images/cards/ultraviolet-before.png');
+}
+
+/* Back card images - Solutions */
+.card-1-back {
+    background-image: url('images/cards/low-light-after.png');
+}
+
+.card-2-back {
+    background-image: url('images/cards/reflections-after.png');
+}
+
+.card-3-back {
+    background-image: url('images/cards/blue-violet-after.png');
+}
+
+.card-4-back {
+    background-image: url('images/cards/ultraviolet-after.png');
+}
+
+/* Card Content */
+.flip-card h3 {
+    padding: 20px 20px 10px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.flip-card p {
+    padding: 0 20px 20px;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.flip-card-back h3 {
+    color: #1a1a1a;
+}
+
+.flip-card-back p {
+    color: #333;
+}
+
+.big-text {
+    font-size: 1.8rem !important;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.big-text sup {
+    font-size: 0.8rem;
+    vertical-align: super;
+}
+
+/* Solutions Title */
+.solutions-title {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.solutions-title h2 {
+    font-size: 2.2rem;
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+/* Hint Animation */
+@keyframes jiggle {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+    75% { transform: rotate(-3deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.flip-card[data-card="1"] {
+    animation: jiggle 0.5s ease-in-out 1s 2;
+}
+
+/* Mobile Responsive Design */
+@media screen and (max-width: 768px) {
+    .main-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .flip-card {
+        height: 350px;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    /* Remove vertical staggering on mobile */
+    .flip-card:nth-child(1),
+    .flip-card:nth-child(2),
+    .flip-card:nth-child(3),
+    .flip-card:nth-child(4) {
+        margin-top: 0;
+    }
+    
+    .card-image {
+        height: 55%;
+    }
+    
+    .flip-card h3 {
+        font-size: 1.2rem;
+        padding: 15px 15px 10px;
+    }
+    
+    .flip-card p {
+        font-size: 0.9rem;
+        padding: 0 15px 15px;
+    }
+    
+    .big-text {
+        font-size: 1.5rem !important;
+    }
+    
+    .solutions-title h2 {
+        font-size: 1.8rem;
+    }
+    
+}
+
+/* Tablet Design */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        margin-bottom: 100px;
+    }
+    
+    .main-title {
+        font-size: 2.2rem;
+    }
+    
+    /* Adjust staggering for tablet */
+    .flip-card:nth-child(1),
+    .flip-card:nth-child(3) {
+        margin-top: 0;
+    }
+    
+    .flip-card:nth-child(2),
+    .flip-card:nth-child(4) {
+        margin-top: 40px;
+    }
+}
+
+/* Touch device support */
+@media (hover: none) {
+    .flip-card:hover .flip-card-inner {
+        transform: none;
+    }
+}
